@@ -1,7 +1,9 @@
-using Microsoft.EntityFrameworkCore;
-using RRHHVacationManagement.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using RRHHVacationManagement.Data;
+using RRHHVacationManagement.Repositories;
+using RRHHVacationManagement.Repositories.Interfaces;
 using RRHHVacationManagement.Services;
 using RRHHVacationManagement.Services.Interfaces;
 using System.Text;
@@ -56,6 +58,12 @@ builder.Services
     });
 
 builder.Services.AddAuthorization();
+
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+
+builder.Services.AddScoped<IVacationRequestRepository, VacationRequestRepository>();
+
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
