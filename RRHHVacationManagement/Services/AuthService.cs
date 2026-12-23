@@ -1,27 +1,26 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using RRHHVacationManagement.Data;
 using RRHHVacationManagement.DTOs.Auth;
 using RRHHVacationManagement.Models;
 using RRHHVacationManagement.Services.Interfaces;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using RRHHVacationManagement.Repositories.Interfaces;
 
 namespace RRHHVacationManagement.Services
 {
     public class AuthService : IAuthService
     {
-        private readonly ApplicationDbContext _context;
+        private readonly IEmployeeRepository _employeeRepository;
         private readonly IConfiguration _configuration;
         private readonly PasswordHasher<Employee> _passwordHasher;
 
         public AuthService(
-            ApplicationDbContext context,
+            IEmployeeRepository employeeRepository,
             IConfiguration configuration)
         {
-            _context = context;
+            _employeeRepository = employeeRepository;
             _configuration = configuration;
             _passwordHasher = new PasswordHasher<Employee>();
         }
@@ -30,12 +29,14 @@ namespace RRHHVacationManagement.Services
         {
             string email = request.Email.Trim().ToLowerInvariant();
 
-            bool emailExists = await _context.Employees
-                .AnyAsync(e => e.Email == email);
+            bool emailExists = await _employeeRepository
+                .EmailExistsAsync(email);
 
             if (emailExists)
+            {
                 throw new InvalidOperationException(
                     "An employee with this email already exists.");
+            }
 
             var employee = new Employee
             {
@@ -51,9 +52,9 @@ namespace RRHHVacationManagement.Services
                 request.Password
             );
 
-            _context.Employees.Add(employee);
+            await _employeeRepository.AddAsync(employee);
 
-            await _context.SaveChangesAsync();
+            await _employeeRepository.SaveChangesAsync();
 
             return employee;
         }
@@ -62,8 +63,8 @@ namespace RRHHVacationManagement.Services
         {
             string email = request.Email.Trim().ToLowerInvariant();
 
-            var employee = await _context.Employees
-                .FirstOrDefaultAsync(e => e.Email == email);
+            var employee = await _employeeRepository
+                .GetByEmailAsync(email);
 
             if (employee == null)
                 return null;
