@@ -48,5 +48,10 @@ namespace RRHHVacationManagement.Repositories
         {
             await _context.SaveChangesAsync();
         }
+
+        public void Remove(VacationRequest request)
+        {
+            _context.VacationRequests.Remove(request);
+        }
     }
 }

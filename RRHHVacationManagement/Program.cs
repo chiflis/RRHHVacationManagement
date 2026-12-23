@@ -68,6 +68,8 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddScoped<IVacationRequestService, VacationRequestService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
