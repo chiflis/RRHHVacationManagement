@@ -13,5 +13,7 @@ namespace RRHHVacationManagement.Repositories.Interfaces
         Task AddAsync(VacationRequest request);
 
         Task SaveChangesAsync();
+
+        void Remove(VacationRequest request);
     }
 }

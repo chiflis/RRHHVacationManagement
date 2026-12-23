@@ -78,6 +78,10 @@ namespace RRHHVacationManagement.Data
 
                 // Index for filtering requests by status
                 entity.HasIndex(v => v.Status);
+
+                //managers control
+                entity.Property(v => v.RowVersion)
+                    .IsRowVersion();
             });
         }
     }
