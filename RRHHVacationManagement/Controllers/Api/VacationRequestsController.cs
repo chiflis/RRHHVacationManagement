@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RRHHVacationManagement.DTOs.Vacation;
+using RRHHVacationManagement.Repositories.Interfaces;
 using RRHHVacationManagement.Services.Interfaces;
 using System.Security.Claims;
 
@@ -156,6 +157,25 @@ namespace RRHHVacationManagement.Controllers.Api
             {
                 return StatusCode(403, new { message = ex.Message });
             }
+        }
+
+        [HttpGet("balance")]
+        [Authorize(Roles = "Employee")]
+        public async Task<IActionResult> GetBalance([FromServices] IEmployeeRepository employeeRepository)
+        {
+            var employeeId = GetCurrentEmployeeId();
+
+            var employee = await employeeRepository.GetByIdAsync(employeeId);
+
+            if (employee == null)
+                return NotFound();
+
+            return Ok(new
+            {
+                employeeId = employee.Id,
+                name = employee.Name,
+                availableVacationDays = employee.AvailableVacationDays
+            });
         }
     }
 }
