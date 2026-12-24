@@ -1,0 +1,77 @@
+﻿@{
+    ViewData["Title"] = "Employee Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h2>Employee Dashboard</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 id="employeeName">Loading...</h5>
+
+            <p>
+                Available vacation days:
+                <strong id="vacationBalance">--</strong>
+            </p>
+        </div>
+    </div>
+
+    <h4>New Vacation Request</h4>
+
+    <form id="vacationForm" class="mb-4">
+
+        <div class="mb-3">
+            <label class="form-label">Start Date</label>
+            <input type="date"
+                   id="startDate"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">End Date</label>
+            <input type="date"
+                   id="endDate"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Reason (optional)</label>
+            <textarea id="reason"
+                      class="form-control"></textarea>
+        </div>
+
+        <p>
+            Business days requested:
+            <strong id="businessDays">0</strong>
+        </p>
+
+        <button type="submit" class="btn btn-primary">
+            Submit Request
+        </button>
+    </form>
+
+    <div id="message" class="alert d-none"></div>
+
+    <h4>My Vacation Requests</h4>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Start</th>
+                <th>End</th>
+                <th>Days</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="requestsTable"></tbody>
+    </table>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/employee.js"></script>
+}
